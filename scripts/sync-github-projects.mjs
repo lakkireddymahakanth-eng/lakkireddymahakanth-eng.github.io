@@ -173,7 +173,8 @@ async function main() {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const response = await fetch(`https://api.github.com/users/${owner}/repos?per_page=100&type=owner`, { headers, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-  const repositories = (await response.json()).filter((repo) => !repo.fork && !repo.archived && !repo.private && Date.parse(repo.created_at) >= baseline && repo.full_name.toLowerCase() !== `${owner}/portfolio-website`);
+  const pagesRepository = `${owner}/${owner}.github.io`.toLowerCase();
+  const repositories = (await response.json()).filter((repo) => !repo.fork && !repo.archived && !repo.private && Date.parse(repo.created_at) >= baseline && repo.full_name.toLowerCase() !== pagesRepository);
 
   const files = (await readdir(projectsDirectory)).filter((file) => file.endsWith(".md"));
   const existing = new Map();
