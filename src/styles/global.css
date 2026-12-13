@@ -65,7 +65,7 @@ button { font: inherit; }
 .proof + .proof { border-left: 1px solid var(--line); }
 .proof strong { display: block; margin-bottom: 5px; color: var(--lime); font: 13px var(--mono); }
 .proof span { color: var(--muted); font-size: 12px; }
-.skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .skill { padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .skill strong { display: block; margin-bottom: 8px; font-size: 13px; }
 .skill a { color: var(--mint); font: 11px var(--mono); }
@@ -183,7 +183,7 @@ button { font: inherit; }
   .shell { width: min(100% - 32px, 1120px); }
   .nav { min-height: 64px; }
   .nav-links { gap: 14px; font-size: 12px; }
-  .nav-links a:nth-child(2) { display: none; }
+  .nav-links a:nth-child(4) { display: none; }
   .hero { padding: 70px 0 55px; }
   .hero h1 { font-size: clamp(42px, 13vw, 64px); }
   .hero-copy { font-size: 15px; }
@@ -205,4 +205,29 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Résumé: experience timeline + education */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.timeline-item { display: grid; grid-template-columns: 48px 1fr; gap: 16px; position: relative; }
+.timeline-item:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 52px; bottom: -16px; width: 1px; background: var(--line); }
+.timeline-mark { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid #536a45; border-radius: 10px; background: #222f24; color: var(--lime); font: 13px var(--mono); }
+.timeline-card { padding: 22px 25px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: flex-start; }
+.timeline-head h3 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
+.timeline-head h3 .at { color: var(--lime); }
+.timeline-meta { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+.date-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: #c4d0c5; font: 11px var(--mono); white-space: nowrap; }
+.date-pill.current { border-color: #536a45; color: var(--lime); }
+.timeline-summary { margin: 14px 0 0; color: #dce5dc; font-size: 14px; }
+.timeline-highlights { list-style: disc; margin: 12px 0 16px; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.timeline-highlights li + li { margin-top: 4px; }
+.timeline-card .tag-row { margin-top: 14px; }
+.education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.education-grid .background-card { min-height: 0; }
+.education-detail { margin-top: 8px !important; color: var(--lime) !important; font: 12px var(--mono) !important; }
+@media (max-width: 760px) {
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-item::before, .timeline-mark { display: none; }
+  .education-grid { grid-template-columns: 1fr; }
 }

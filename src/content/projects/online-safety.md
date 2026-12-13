@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/Online-Safety-Project"
 cover: "/images/projects/online-safety.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Analysis project; detailed contribution notes are not available in this workspace."
+role: "Solo project."
 featured: false
-order: 5
+order: 10
 date: 2026-12-13
 status: "active"
 ---
@@ -30,7 +30,7 @@ flowchart LR
 
 ## Data and limitations
 
-The project notes identify the DSA source as downloadable and the Jigsaw data as a manually obtained Kaggle dataset. Dataset sizes and analytical findings are not present in the supplied materials, so they are not reproduced here. Correlations in these sources should not be read as causal evidence about platform behavior.
+The DSA data is downloadable directly; the Jigsaw data is a manual Kaggle download. Correlations in these sources should not be read as causal evidence about platform behaviour. This analysis grew into my production-style [DSA lakehouse pipeline](/projects/dsa-lakehouse-pipeline/).
 
 ## Next steps
 

@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/nebius_hackathon_Siemens_energ
 cover: "/images/projects/railwise.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Team project. TODO: confirm my contribution with the user."
+role: "Team hackathon project."
 featured: true
-order: 2
+order: 5
 date: 2026-12-13
 status: "team"
 ---
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Team and results
 
-This was built by a team of two. The supplied notes do not identify which components I personally implemented, so this page does not assign individual ownership. The project includes evaluation infrastructure, but measured pass rates, block rates, and latency were not included in the available materials.
+Built by a team of two during the Nebius × Siemens Energy hackathon. The repository includes evaluation and guardrail workflows; measured pass rates, block rates and latency will be published here after a documented run.
 
 ## Next steps
 

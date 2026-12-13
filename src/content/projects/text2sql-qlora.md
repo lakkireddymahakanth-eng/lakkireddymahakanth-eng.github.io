@@ -1,33 +1,33 @@
 ---
-title: "Text"
-summary: "This project prepares and evaluates a small instruction model that translates English questions into executable DuckDB SQL for the DSA Lakehouse gold star schem"
-track: ["data","ml"]
-stack: ["Python","DuckDB","SQLGlot"]
+title: "Text-to-SQL QLoRA Fine-tune"
+summary: "Fine-tuning a small open model to write DuckDB SQL for a star schema, judged by execution accuracy rather than string matching."
+track: ["ai", "ml", "data"]
+stack: ["Python", "Qwen2.5-Coder-1.5B", "QLoRA (PEFT/TRL)", "SQLGlot", "DuckDB", "Kaggle GPU"]
 repo: "https://github.com/lakkireddymahakanth-eng/text2sql-qlora"
-cover: "/images/projects/github-project.svg"
+cover: "/images/projects/text2sql-qlora.svg"
 metrics:
-  - { label: "Verified results", value: "TODO: not reported in the repository README" }
-role: "Not specified in the repository README."
+  - { label: "Executable synthetic examples", value: "197 / 197" }
+  - { label: "Held-out test questions", value: "133" }
+  - { label: "Invalid pairs dropped", value: "0" }
+  - { label: "Base vs tuned accuracy", value: "TODO: report after the GPU run" }
+role: "Solo project: dataset generation, validation, splits, training notebook and evaluation harness."
 featured: false
-order: 20
+order: 6
 date: 2026-12-13
 status: "evaluation"
 ---
 
-<!-- generated-from-github: lakkireddymahakanth-eng/text2sql-qlora -->
-<!-- source-readme-sha256: 0 -->
-> Auto-generated draft from the public GitHub README. Check the repository for the latest implementation and results.
+## Problem
 
-## Overview
+Can a 1.5B-parameter open model, fine-tuned for free, write correct SQL for one specific warehouse? And how do you measure "correct"?
 
-This project prepares and evaluates a small instruction model that translates English questions into executable DuckDB SQL for the DSA Lakehouse gold star schema. It includes a synthetic warehouse, template-only dataset generation, execution validation, held-out test splitting, an execution-accuracy harness, and a free-GPU training notebook.
+## What I built
 
-## Documented implementation
-
-The base and tuned metrics are deliberately not claimed until model runs complete. Train or evaluate with the optional extras: The fixture mirrors the P1 gold tables: - dim platform - dim category - dim date - fct moderation decision - agg daily platform category - agg automation rate
+- **Dataset:** template-generated question/SQL pairs over a synthetic DuckDB copy of my [lakehouse](/projects/dsa-lakehouse-pipeline/) gold schema. Every pair is parsed by SQLGlot and executed. 197 of 197 pairs ran.
+- **Leakage control:** the split is by template family, not by row, so the 133 held-out questions test generalisation rather than memorisation.
+- **Evaluation:** execution accuracy (compare result sets, order-insensitive unless `ORDER BY`) on a read-only connection with timeouts.
+- **Training:** 4-bit QLoRA on Qwen2.5-Coder-1.5B-Instruct in a self-contained Kaggle/Colab notebook.
 
 ## Results and limitations
 
-No independently verified performance result is added by this sync. Refer to the repository README and linked evaluation artifacts for current status.
-
-[View the source repository](https://github.com/lakkireddymahakanth-eng/text2sql-qlora).
+Base-model and tuned-model execution accuracy are published after the free-GPU training run. No numbers are claimed before that.

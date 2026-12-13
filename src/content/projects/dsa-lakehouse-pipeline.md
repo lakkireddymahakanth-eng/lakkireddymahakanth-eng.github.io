@@ -1,33 +1,40 @@
 ---
 title: "DSA Lakehouse Pipeline"
-summary: "This project builds a production-style medallion pipeline for EU DSA Statements of Reasons: daily dumps are partitioned, validated and written as Parquet, trans"
-track: ["data","ml","fullstack"]
-stack: ["Python","DuckDB","dbt","Dagster","Parquet","Evidence","pytest"]
+summary: "Batch medallion pipeline for EU Digital Services Act moderation data: Parquet bronze, dbt silver/gold star schema, Dagster orchestration."
+track: ["data"]
+stack: ["Python", "Dagster", "dbt", "DuckDB", "Parquet", "Evidence", "Terraform", "GitHub Actions"]
 repo: "https://github.com/lakkireddymahakanth-eng/dsa-lakehouse-pipeline"
-cover: "/images/projects/github-project.svg"
+cover: "/images/projects/dsa-lakehouse-pipeline.svg"
 metrics:
-  - { label: "Verified results", value: "TODO: not reported in the repository README" }
-role: "Not specified in the repository README."
-featured: false
-order: 21
+  - { label: "Gold star-schema models", value: "6" }
+  - { label: "Layers", value: "Bronze → Silver → Gold" }
+  - { label: "Monthly cost", value: "€0" }
+  - { label: "Pipeline runtime", value: "TODO: measure on a live run" }
+role: "Solo project: source discovery, ingestion, storage, dbt modelling, orchestration, dashboard, IaC and CI."
+featured: true
+order: 2
 date: 2026-12-13
-status: "evaluation"
+status: "active"
 ---
 
-<!-- generated-from-github: lakkireddymahakanth-eng/dsa-lakehouse-pipeline -->
-<!-- source-readme-sha256: 9ac52fec70e69f20572a86aeb5c01f8d7f5342f2e066101bc045ac12d7e69df2 -->
-> Auto-generated draft from the public GitHub README. Check the repository for the latest implementation and results.
+## Problem
 
-## Overview
+The EU DSA Transparency Database publishes millions of content-moderation "statements of reasons" as large daily dumps. They are hard to analyse raw: the schema is wide, and the dumps arrive daily and need backfills.
 
-This project builds a production-style medallion pipeline for EU DSA Statements of Reasons: daily dumps are partitioned, validated and written as Parquet, transformed with dbt/DuckDB into a star schema, orchestrated with Dagster, and exposed through Evidence.
+## What I built
 
-## Documented implementation
+A production-style medallion lakehouse:
 
-The Dagster UI will be available at http://localhost:3000 . Raw daily data is downloaded from the official DSA Transparency Database: - Download page: https://transparency.dsa.ec.europa.eu/explore-data/download - Pre-processed global full Parquet ZIP pattern: https://d3vax7phxnku8l.cloudfront.net/raw/pqt/data/tdb data/global full/daily dumps chunked/sor-global-YYYY-MM-DD-full.parquet.zip The exact URL and format rationale are documented in docs/DECISIONS.md.
+- **Ingestion:** daily dumps are downloaded, validated and written as Hive-partitioned Parquet (`dt=YYYY-MM-DD/platform=global`), so a re-run replaces a partition idempotently. Invalid rows go to a rejected area instead of failing the run.
+- **Transformation:** dbt on DuckDB builds silver models and a gold star schema (`fct_moderation_decision`, `dim_platform`, `dim_category`, `dim_date`, plus daily and automation-rate aggregates), with dbt tests as quality gates.
+- **Orchestration:** Dagster daily partitions for explicit backfills and reruns.
+- **Storage:** the same code runs on local disk or Cloudflare R2 (environment-selected backend). Terraform covers the infrastructure.
+- **Serving:** an Evidence dashboard and dbt docs, plus a daily GitHub Actions run.
 
-## Results and limitations
+## Design decisions
 
-No independently verified performance result is added by this sync. Refer to the repository README and linked evaluation artifacts for current status.
+DuckDB over a distributed engine, because the data fits a single node and costs €0. Partition-level replacement gives idempotent backfills. The gold schema also powers my [Ask the Data agent](/projects/ask-the-data-agent/) and the [text-to-SQL fine-tune](/projects/text2sql-qlora/).
 
-[View the source repository](https://github.com/lakkireddymahakanth-eng/dsa-lakehouse-pipeline).
+## Limitations
+
+Live daily volumes and runtime will be published after a documented live run. A PySpark benchmark is a planned extension.

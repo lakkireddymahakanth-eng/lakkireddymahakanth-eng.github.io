@@ -15,7 +15,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const firstStatus = project.data.status === "evaluation" ? "Evaluation in progress" : project.data.status === "team" ? "Team project" : "Project case study";
+const firstStatus = project.data.status === "evaluation" ? "In active development" : project.data.status === "team" ? "Team project" : "Case study";
 ---
 
 <article class="project-card">

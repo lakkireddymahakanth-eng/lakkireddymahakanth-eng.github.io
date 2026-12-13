@@ -2,11 +2,12 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import ContactPanel from "../components/ContactPanel.astro";
-import { site, tracks } from "../config/site";
+import Resume from "../components/Resume.astro";
+import { isConfigured, site } from "../config/site";
 
 const projects = await getCollection("projects");
 const featuredCount = projects.filter((project) => project.data.featured).length;
-const trackCount = tracks.filter((track) => projects.some((project) => project.data.track.includes(track.id))).length;
+const hasCv = isConfigured(site.cv);
 ---
 
 <Base title="About" description={site.about.metaDescription}>
@@ -23,11 +24,9 @@ const trackCount = tracks.filter((track) => projects.some((project) => project.d
           <span class="profile-meta-pill"><span aria-hidden="true">⌖</span> {site.location}</span>
           <a class="profile-meta-pill linkedin-pill" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn profile ↗</a>
         </div>
-        <div class="tag-row about-interest-tags">
-          {site.about.interests.map((interest) => <span class="tag">{interest}</span>)}
-        </div>
         <div class="hero-actions">
-          <a class="button" href="#contact">Get in touch <span aria-hidden="true">↘</span></a>
+          <a class="button" href="#experience">Experience <span aria-hidden="true">↓</span></a>
+          {hasCv && <a class="button secondary" href={site.cv} download>Download CV ↓</a>}
           <a class="button secondary" href="/projects/">Explore my work</a>
         </div>
       </div>
@@ -43,53 +42,13 @@ const trackCount = tracks.filter((track) => projects.some((project) => project.d
     </div>
   </section>
 
-  <section class="about-snapshot shell" aria-label="Portfolio at a glance">
+  <section class="about-snapshot shell" aria-label="At a glance">
+    <div><strong>~2 yrs</strong><span>industry data engineering</span></div>
     <div><strong>{projects.length.toString().padStart(2, "0")}</strong><span>documented projects</span></div>
     <div><strong>{featuredCount.toString().padStart(2, "0")}</strong><span>featured case studies</span></div>
-    <div><strong>{trackCount.toString().padStart(2, "0")}</strong><span>areas explored</span></div>
   </section>
 
-  <section class="section shell about-principles">
-    <div class="section-heading">
-      <div><div class="eyebrow">HOW I THINK ABOUT THE WORK</div><h2>Good engineering is a series of thoughtful choices.</h2></div>
-    </div>
-    <div class="principle-grid">
-      {site.about.pillars.map((pillar) => (
-        <article class="principle-card">
-          <div class="principle-number">{pillar.number}</div>
-          <h3>{pillar.title}</h3>
-          <p>{pillar.description}</p>
-          <span>{pillar.detail}</span>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="section shell background-section">
-    <div class="section-heading">
-      <div><div class="eyebrow">BACKGROUND</div><h2>Learning and experience.</h2></div>
-    </div>
-    <div class="background-grid">
-      {site.about.education.map((item) => (
-        <article class="background-card education-card">
-          <div class="eyebrow">EDUCATION · {item.dates}</div>
-          <h3>{item.program}</h3>
-          <p>{item.institution}</p>
-          <div class="coursework-label">Relevant coursework</div>
-          <div class="tag-row">{item.coursework.map((course) => <span class="tag">{course}</span>)}</div>
-        </article>
-      ))}
-      {site.about.experience.map((item) => (
-        <article class="background-card experience-card">
-          <div class="eyebrow">PROFESSIONAL EXPERIENCE</div>
-          <div class="experience-mark" aria-hidden="true">TG</div>
-          <h3>{item.organization}</h3>
-          <p>{item.location}</p>
-          <a href={site.linkedin} target="_blank" rel="noreferrer">Profile details ↗</a>
-        </article>
-      ))}
-    </div>
-  </section>
+  <Resume />
 
   <section class="section shell certifications-section">
     <div class="section-heading">
@@ -106,23 +65,23 @@ const trackCount = tracks.filter((track) => projects.some((project) => project.d
     </div>
   </section>
 
-  <section class="section shell about-focus-section">
-    <div class="focus-panel">
-      <div>
-        <div class="eyebrow">THE THREAD THROUGH MY PROJECTS</div>
-        <h2>Make the system understandable, not just impressive.</h2>
-        <p>From data preparation to model behavior and user-facing results, I want each part of a system to be explainable, testable, and useful.</p>
-      </div>
-      <div class="focus-list">
-        {site.about.interests.map((interest, index) => <div><span>0{index + 1}</span><strong>{interest}</strong></div>)}
-      </div>
+  <section class="section shell about-principles">
+    <div class="section-heading">
+      <div><div class="eyebrow">HOW I WORK</div><h2>Good engineering is a series of thoughtful choices.</h2></div>
+    </div>
+    <div class="principle-grid">
+      {site.about.pillars.map((pillar) => (
+        <article class="principle-card">
+          <div class="principle-number">{pillar.number}</div>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.description}</p>
+          <span>{pillar.detail}</span>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="section shell">
     <ContactPanel />
-  </section>
-  <section class="shell" style="padding-bottom: 48px;">
-    <a class="text-link" href="/experience/">View professional experience: AI Intern at Trench Group →</a>
   </section>
 </Base>

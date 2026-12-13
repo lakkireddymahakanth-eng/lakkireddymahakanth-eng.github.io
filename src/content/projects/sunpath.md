@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/rienco"
 cover: "/images/projects/sunpath.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Project implementation; the supplied notes do not identify individual contributions."
+role: "Hackathon project."
 featured: false
-order: 4
+order: 9
 date: 2026-12-13
 status: "active"
 ---
@@ -33,4 +33,4 @@ flowchart LR
 
 ## Next steps
 
-The repository notes identify README, CI, seed-data, and demonstration work as open items. No live demo or measured business outcome is claimed here.
+Next: a seeded demo dataset, CI for backend and frontend, and a free hosted demo.

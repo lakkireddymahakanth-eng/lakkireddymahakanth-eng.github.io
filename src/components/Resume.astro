@@ -1,0 +1,62 @@
+---
+import { site } from "../config/site";
+
+interface Props {
+  headingLevel?: "h1" | "h2";
+}
+
+const { headingLevel = "h2" } = Astro.props;
+const Heading = headingLevel;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((word) => /^[A-Z]/.test(word))
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+---
+
+<section class="section shell resume-section" id="experience" aria-labelledby="experience-heading">
+  <div class="section-heading">
+    <div><div class="eyebrow">PROFESSIONAL EXPERIENCE</div><Heading id="experience-heading">Where I’ve worked.</Heading></div>
+  </div>
+  <ol class="timeline">
+    {site.about.experience.map((job) => (
+      <li class="timeline-item">
+        <div class="timeline-mark" aria-hidden="true">{initials(job.organization)}</div>
+        <article class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <h3>{job.role} <span class="at">·</span> {job.organization}</h3>
+              <p class="timeline-meta">{job.location}</p>
+            </div>
+            <span class={job.current ? "date-pill current" : "date-pill"}>{job.current && <i class="status-dot"></i>}{job.dates}</span>
+          </div>
+          <p class="timeline-summary">{job.summary}</p>
+          {job.highlights.length > 0 && <ul class="timeline-highlights">{job.highlights.map((item) => <li>{item}</li>)}</ul>}
+          {job.stack.length > 0 && <div class="tag-row">{job.stack.map((tool) => <span class="tag">{tool}</span>)}</div>}
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="section shell resume-section" id="education" aria-labelledby="education-heading">
+  <div class="section-heading">
+    <div><div class="eyebrow">EDUCATION</div><h2 id="education-heading">What I studied.</h2></div>
+  </div>
+  <div class="education-grid">
+    {site.about.education.map((item) => (
+      <article class="background-card education-card">
+        <div class="eyebrow">{item.dates}</div>
+        <h3>{item.program}</h3>
+        <p>{item.institution} · {item.location}</p>
+        {item.detail && <p class="education-detail">{item.detail}</p>}
+        {item.coursework.length > 0 && <>
+          <div class="coursework-label">Relevant coursework</div>
+          <div class="tag-row">{item.coursework.map((course) => <span class="tag">{course}</span>)}</div>
+        </>}
+      </article>
+    ))}
+  </div>
+</section>

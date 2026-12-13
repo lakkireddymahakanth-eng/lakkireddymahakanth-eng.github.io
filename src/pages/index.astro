@@ -19,7 +19,8 @@ const featured = projects.filter((project) => project.data.featured).slice(0, 3)
           <p class="hero-copy">{isConfigured(site.name) && <>I’m {site.name}. </>}{site.hero.description}</p>
           <div class="hero-actions">
             <a class="button" href="/projects/">Explore projects <span aria-hidden="true">↘</span></a>
-            <a class="button secondary" href={site.github} target="_blank" rel="noreferrer">GitHub profile ↗</a>
+            <a class="button secondary" href="/experience/">Experience</a>
+            <a class="button secondary" href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>
         <aside class="hero-meta" aria-label="Focus areas">
@@ -28,7 +29,7 @@ const featured = projects.filter((project) => project.data.featured).slice(0, 3)
         </aside>
       </div>
       <div class="proof-row" aria-label="Selected work">
-        {site.proofPoints.map((point) => <a class="proof" href={`/projects/${point.project}/`}><strong>{point.title}</strong><span>{point.description}</span></a>)}
+        {site.proofPoints.map((point) => <a class="proof" href={point.href}><strong>{point.title}</strong><span>{point.description}</span></a>)}
       </div>
     </div>
   </section>

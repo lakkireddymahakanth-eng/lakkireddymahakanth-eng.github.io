@@ -8,7 +8,7 @@ interface Props {
   image?: string;
 }
 
-const { title = site.title, description = site.description, image = "/images/og-cover.svg" } = Astro.props;
+const { title = site.title, description = site.description, image = "/images/og-cover.png" } = Astro.props;
 const displayName = isConfigured(site.name) ? site.name : site.brand;
 const fullTitle = title === site.title ? `${displayName} — ${title}` : `${title} — ${displayName}`;
 const canonical = new URL(Astro.url.pathname, site.url);
@@ -39,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, site.url);
       <nav class="shell nav" aria-label="Main navigation">
         <a class="brand" href="/" aria-label={`${displayName} home`}><span class="brand-mark">{`{`}</span> {site.brand}<span class="brand-mark">.</span></a>
         <div class="nav-links">
+          <a href="/experience/">Experience</a>
           <a href="/projects/">Projects</a>
           <a href="/about/">About</a>
           <a href="/about/#contact">Contact</a>

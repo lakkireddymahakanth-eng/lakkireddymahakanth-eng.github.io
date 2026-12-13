@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/Reinforcement-Learning-Coding-
 cover: "/images/projects/autodev.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Project implementation; see the repository for the current contribution details."
+role: "Solo project."
 featured: true
-order: 1
+order: 3
 date: 2026-12-13
 status: "evaluation"
 ---
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Evaluation status
 
-The repository notes explicitly say that no GRPO-trained model or measured model results are claimed yet. This case study therefore describes the system design without presenting unverified pass rates. The next step is to publish a reproducible baseline split into visible-test and hidden-test outcomes.
+No GRPO-trained model or pass rates are claimed yet. The environment, sandbox and hidden-test gate are implemented and tested. Next comes a reproducible base-model baseline, reported separately for visible-test and hidden-test outcomes, followed by a short GRPO run on free GPU time.
 
 ## Trade-offs and next steps
 

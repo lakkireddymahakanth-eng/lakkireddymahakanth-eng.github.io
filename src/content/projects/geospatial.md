@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/Geospatial-urban-analysis"
 cover: "/images/projects/geospatial.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Analysis project; the supplied notes do not include measured findings."
+role: "Solo project."
 featured: false
-order: 7
+order: 12
 date: 2026-12-13
 status: "active"
 ---
@@ -30,4 +30,4 @@ flowchart LR
 
 ## Reproducibility and next steps
 
-The project notes call for a data download script and output maps embedded in the repository README. No quantitative findings are available in the materials provided for this site. A synthetic raster smoke test and a reproducible data-download path would make the analysis easier to verify.
+Next: a reproducible data-download script, maps embedded in the README and an interactive web map, plus a smoke test on a small synthetic raster.

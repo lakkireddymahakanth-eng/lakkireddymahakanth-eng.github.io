@@ -29,10 +29,11 @@ test("each project has the required content fields and a real cover image", () =
     const cover = data.match(/^cover:\s*["'](.*?)['"]\s*$/m)?.[1];
     assert.ok(cover?.startsWith("/"), `${file} cover must be a public path`);
     assert.ok(existsSync(join(root, "public", cover.slice(1))), `${file} cover ${cover} must exist`);
-    assert.ok(
-      /TODO:.*(measure|reproduce|run|verify|reported)|reported on LinkedIn/i.test(data),
-      `${file} must mark unverified results or label self-reported results`,
-    );
+    // Unverified metrics must be marked "TODO:" in the metric value (the site hides them).
+    // Nothing else that visitors can see may contain TODO text.
+    const visible = source.replace(/^\s*-\s*\{\s*label:[^}]*value:\s*"TODO:[^"]*"\s*\}\s*$/gm, "");
+    assert.doesNotMatch(visible, /TODO/, `${file} must not show TODO text to visitors`);
+    assert.doesNotMatch(source, /supplied notes|available materials|this workspace/i, `${file} must not contain internal drafting notes`);
 
     const repo = data.match(/^repo:\s*["'](.*?)['"]\s*$/m)?.[1];
     assert.ok(repo && URL.canParse(repo) && new URL(repo).protocol === "https:", `${file} must link to an HTTPS repository`);
@@ -94,4 +95,14 @@ test("profile contact email is rendered through a configured mailto link and por
   assert.match(contactPanel, /isConfigured\(site\.email\)/);
   assert.match(config, /return `mailto:\$\{email\.trim\(\)\}/);
   assert.ok(existsSync(join(root, "public", "images", "profile-placeholder.svg")));
+});
+
+test("résumé shows professional experience before education, and About uses it", () => {
+  const resume = readFileSync(join(root, "src", "components", "Resume.astro"), "utf8");
+  const about = readFileSync(join(root, "src", "pages", "about.astro"), "utf8");
+  assert.ok(resume.indexOf('id="experience"') > -1 && resume.indexOf('id="experience"') < resume.indexOf('id="education"'));
+  assert.match(about, /<Resume \/>/);
+  const config = readFileSync(join(root, "src", "config", "site.ts"), "utf8");
+  assert.match(config, /role: "AI Intern"/);
+  assert.match(config, /role: "Data Associate"/);
 });

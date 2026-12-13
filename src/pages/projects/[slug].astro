@@ -14,7 +14,7 @@ const description = project.data.summary;
 const publishedMetrics = project.data.metrics.filter((metric) => !metric.value.toLowerCase().startsWith("todo:"));
 ---
 
-<Base title={project.data.title} description={description} image={project.data.cover}>
+<Base title={project.data.title} description={description}>
   <article>
     <header class="shell case-hero">
       <div class="eyebrow">{project.data.track.join(" · ")}</div>
@@ -30,7 +30,7 @@ const publishedMetrics = project.data.metrics.filter((metric) => !metric.value.t
       <div class="prose"><Content /></div>
       <aside class="case-aside">
         <div class="aside-label">My role</div><p>{project.data.role}</p>
-        <div class="aside-label">Project status</div><p>{project.data.status === "evaluation" ? "Evaluation in progress; no measured results are claimed." : project.data.status === "team" ? "Team project. Individual contributions are described only where verified." : "Project documented from the available repository notes."}</p>
+        <div class="aside-label">Project status</div><p>{project.data.status === "evaluation" ? "In active development. Results are published here once they are measured." : project.data.status === "team" ? "Team project. Only my own contributions are described." : "Implemented and documented in the repository."}</p>
         <a class="button" href={project.data.repo} target="_blank" rel="noreferrer">View repository ↗</a>
         {project.data.demo && <a class="button secondary" href={project.data.demo} target="_blank" rel="noreferrer">Open live demo ↗</a>}
         <a class="button secondary" href={`${site.github}?tab=repositories`} target="_blank" rel="noreferrer">More on GitHub ↗</a>

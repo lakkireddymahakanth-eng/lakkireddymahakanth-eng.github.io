@@ -7,9 +7,9 @@ repo: "https://github.com/lakkireddymahakanth-eng/algorithmic-bais-evaluation-"
 cover: "/images/projects/fairness.svg"
 metrics:
   - { label: "Verified result", value: "TODO: measure and verify" }
-role: "Coursework/project implementation; run results were not included in the supplied notes."
+role: "Solo project."
 featured: false
-order: 6
+order: 11
 date: 2026-12-13
 status: "evaluation"
 ---
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Evaluation status and limitations
 
-The available notes identify a pending dataset-path correction and ask for validation against Fairlearn. No before/after metrics are available here. COMPAS labels and risk scores are contested proxies; fairness metrics can reveal disparities but cannot resolve the underlying policy or measurement questions.
+Next: a before/after-mitigation table (TPR/FPR gaps, demographic-parity difference, accuracy) validated against Fairlearn. COMPAS labels and risk scores are contested proxies. Fairness metrics can reveal disparities, but they cannot settle the underlying policy or measurement questions.
 
 ## Next steps
 
