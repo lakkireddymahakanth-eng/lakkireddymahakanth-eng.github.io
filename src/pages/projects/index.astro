@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { tracks } from "../../config/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Projects" description="Selected AI engineering, data analysis, machine learning, and responsible AI projects by Mahakanth Lakki Reddy.">
+  <section class="shell page-intro">
+    <div class="eyebrow">PROJECT ARCHIVE</div>
+    <h1>Work, in progress.</h1>
+    <p>Selected projects across AI systems, applied machine learning, data analysis, and full stack product work. Each page separates implemented work from open evaluation.</p>
+  </section>
+  <section class="shell" style="padding-bottom: 90px">
+    <div class="filter-row" role="group" aria-label="Filter projects by track">
+      <button class="filter-button" type="button" data-track="all" aria-pressed="true">All work</button>
+      {tracks.map((track) => <button class="filter-button" type="button" data-track={track.id} aria-pressed="false">{track.label}</button>)}
+    </div>
+    <div class="card-grid" id="project-grid">
+      {projects.map((project) => <div data-project-track={project.data.track.join(" ")}><ProjectCard project={project} /></div>)}
+    </div>
+    <p class="empty-state" id="empty-state" hidden>No projects in this track yet.</p>
+  </section>
+  <script>
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-button"));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-track]"));
+    const emptyState = document.querySelector<HTMLElement>("#empty-state");
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const selected = button.dataset.track ?? "all";
+      let visible = 0;
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      cards.forEach((card) => {
+        const show = selected === "all" || (card.dataset.projectTrack ?? "").split(" ").includes(selected);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (emptyState) emptyState.hidden = visible > 0;
+    }));
+  </script>
+</Base>

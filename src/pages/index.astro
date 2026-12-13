@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ContactPanel from "../components/ContactPanel.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { isConfigured, site } from "../config/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((project) => project.data.featured).slice(0, 3);
+---
+
+<Base title={site.title}>
+  <section class="hero">
+    <div class="shell">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">{site.hero.eyebrow}</div>
+          <h1>{site.hero.firstLine} <span>{site.hero.accent}</span> {site.hero.lastLine}</h1>
+          <p class="hero-copy">{isConfigured(site.name) && <>I’m {site.name}. </>}{site.hero.description}</p>
+          <div class="hero-actions">
+            <a class="button" href="/projects/">Explore projects <span aria-hidden="true">↘</span></a>
+            <a class="button secondary" href={site.github} target="_blank" rel="noreferrer">GitHub profile ↗</a>
+          </div>
+        </div>
+        <aside class="hero-meta" aria-label="Focus areas">
+          <div class="meta-title"><span>{site.hero.focusLabel}</span><span><i class="status-dot"></i>{site.hero.statusLabel}</span></div>
+          {site.focusAreas.map((area) => <div class="signal"><strong>{area.title}</strong><span>{area.description}</span></div>)}
+        </aside>
+      </div>
+      <div class="proof-row" aria-label="Selected work">
+        {site.proofPoints.map((point) => <a class="proof" href={`/projects/${point.project}/`}><strong>{point.title}</strong><span>{point.description}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="featured">
+    <div class="section-heading">
+      <div><div class="eyebrow">SELECTED WORK</div><h2>Projects with a point of view.</h2></div>
+      <a class="button secondary" href="/projects/">All projects ↗</a>
+    </div>
+    <div class="card-grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section shell">
+    <div class="section-heading"><div><div class="eyebrow">SKILLS, WITH EVIDENCE</div><h2>What I build with.</h2></div></div>
+    <div class="skills-grid">
+      {site.skills.map((skill) => <div class="skill"><strong>{skill.name}</strong><a href={`/projects/${skill.project}/`}>{skill.evidence} ↗</a></div>)}
+    </div>
+  </section>
+
+  <section class="section shell">
+    <ContactPanel />
+  </section>
+</Base>

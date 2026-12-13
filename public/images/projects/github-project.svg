@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub project preview</title>
+  <desc id="desc">Abstract dark green project illustration with connected data points.</desc>
+  <rect width="1200" height="800" fill="#14221c"/>
+  <path d="M0 620 280 450l210 110 250-270 230 160 230-190v540H0Z" fill="#1d3329"/>
+  <g fill="none" stroke="#b7f35a" stroke-width="3" opacity=".8">
+    <path d="m245 340 220 130 220-195 245 170"/>
+    <circle cx="245" cy="340" r="11" fill="#b7f35a"/><circle cx="465" cy="470" r="11" fill="#b7f35a"/><circle cx="685" cy="275" r="11" fill="#b7f35a"/><circle cx="930" cy="445" r="11" fill="#b7f35a"/>
+  </g>
+  <text x="88" y="700" fill="#dce8df" font-family="Arial,sans-serif" font-size="28" letter-spacing="6">PROJECT NOTES</text>
+</svg>

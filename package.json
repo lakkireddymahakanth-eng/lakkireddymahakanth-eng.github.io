@@ -1,0 +1,23 @@
+{
+  "name": "mahakanth-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/fetch-github-stats.mjs",
+    "build": "astro build",
+    "sync:projects": "node scripts/sync-github-projects.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/tailwind": "^6.0.0",
+    "astro": "^5.0.0",
+    "typescript": "^5.7.2"
+  }
+}

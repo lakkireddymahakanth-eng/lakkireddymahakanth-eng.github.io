@@ -1,0 +1,21 @@
+# Advanced Statistics — Coursework
+
+Six statistics tasks implemented in Python. Each task folder contains the source script, the generated plot(s) and an HTML results page.
+
+| Task | Topic | Script | Output |
+|---|---|---|---|
+| 1 | Poisson distribution | `Task_1/main.py` | `Task_1/results/` |
+| 2 | Empirical histogram vs. fitted PDF | `Task_2/main.py` | `Task_2/Task_2/` |
+| 3 | Negative binomial PMF | `Task_3/src.py` | `Task_3/` |
+| 4 | Weight distribution analysis | `Task_4/SRC_Task.py` | `Task_4/Task_4/` |
+| 5 | Polynomial regression fits | `Task_5/SRC.py` | `Task_5/` |
+| 6 | Bayesian posterior distribution | `Task_6/Task6_SRC.py` | `Task_6/Task_6/` |
+
+## Run
+
+```bash
+pip install numpy scipy pandas matplotlib
+python Task_1/main.py
+```
+
+Open the `results*.html` file in each task folder to see the write-up.

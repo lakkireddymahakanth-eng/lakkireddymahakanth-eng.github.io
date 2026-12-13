@@ -1,0 +1,57 @@
+---
+import { isConfigured, site } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title = site.title, description = site.description, image = "/images/og-cover.svg" } = Astro.props;
+const displayName = isConfigured(site.name) ? site.name : site.brand;
+const fullTitle = title === site.title ? `${displayName} — ${title}` : `${title} — ${displayName}`;
+const canonical = new URL(Astro.url.pathname, site.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101512" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="shell nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label={`${displayName} home`}><span class="brand-mark">{`{`}</span> {site.brand}<span class="brand-mark">.</span></a>
+        <div class="nav-links">
+          <a href="/projects/">Projects</a>
+          <a href="/about/">About</a>
+          <a href="/about/#contact">Contact</a>
+          <a class="nav-cta" href={`${site.github}?tab=repositories`} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span>© {new Date().getFullYear()} {displayName}. Built with Astro.</span>
+        <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

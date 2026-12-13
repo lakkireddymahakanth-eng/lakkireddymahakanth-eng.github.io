@@ -1,0 +1,32 @@
+---
+interface Props {
+  project: {
+    slug: string;
+    data: {
+      title: string;
+      summary: string;
+      track: string[];
+      stack: string[];
+      cover: string;
+      featured: boolean;
+      status: string;
+    };
+  };
+}
+
+const { project } = Astro.props;
+const firstStatus = project.data.status === "evaluation" ? "Evaluation in progress" : project.data.status === "team" ? "Team project" : "Project case study";
+---
+
+<article class="project-card">
+  <a href={`/projects/${project.slug}/`} aria-label={`Read ${project.data.title} case study`}>
+    <img src={project.data.cover} alt={`Illustrated cover for ${project.data.title}`} loading="lazy" width="880" height="500" />
+  </a>
+  <div class="project-card-body">
+    <div class="eyebrow">{project.data.track.slice(0, 2).join(" / ")}</div>
+    <h3><a href={`/projects/${project.slug}/`}>{project.data.title}</a></h3>
+    <p>{project.data.summary}</p>
+    <div class="tag-row">{project.data.stack.slice(0, 4).map((item) => <span class="tag">{item}</span>)}</div>
+    <div class="card-foot"><span>Read case study ↗</span><span>{firstStatus}</span></div>
+  </div>
+</article>

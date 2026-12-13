@@ -1,0 +1,24 @@
+---
+import { emailHref, isConfigured, site } from "../config/site";
+
+const hasEmail = isConfigured(site.email);
+const hasLinkedIn = isConfigured(site.linkedin);
+const hasCv = isConfigured(site.cv);
+---
+
+<section class="contact-band" id="contact" aria-labelledby="contact-heading">
+  <div class="contact-copy">
+    <div class="eyebrow">{site.contact.eyebrow}</div>
+    <h2 id="contact-heading">{site.contact.headline}</h2>
+    <p class="muted">{site.contact.description}</p>
+    {hasEmail && <a class="contact-email" href={emailHref(site.email)}>{site.email}</a>}
+  </div>
+  <div class="contact-actions">
+    {hasEmail && <a class="button" href={emailHref(site.email)}>Send me an email <span aria-hidden="true">↗</span></a>}
+    <div class="social-links" aria-label="Contact and social links">
+      <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+      {hasLinkedIn && <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+      {hasCv && <a href={site.cv} download>Download CV ↓</a>}
+    </div>
+  </div>
+</section>
