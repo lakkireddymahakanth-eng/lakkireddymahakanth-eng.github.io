@@ -50,17 +50,4 @@ The workflow in `.github/workflows/deploy.yml` builds on pushes to `main` and on
 
 ## Content notes
 
-The About page uses details from the public LinkedIn profile. MediRAG metrics are attributed to the profile’s posts and are labeled as self-reported. Other project results that were not provided are marked TODO rather than guessed. Add the portrait and CV path when available.
-
-## Portfolio planning documents
-
-| Doc | What's in it |
-|---|---|
-| [docs/01-github-audit.md](docs/01-github-audit.md) | Review of public repos and skill coverage |
-| [docs/02-missing-projects.md](docs/02-missing-projects.md) | Proposed future projects and architectures |
-| [docs/03-portfolio-architecture.md](docs/03-portfolio-architecture.md) | Original website architecture plan |
-| [docs/04-build-guidelines.md](docs/04-build-guidelines.md) | Content and implementation guidelines |
-| [docs/05-deploy-free.md](docs/05-deploy-free.md) | Hosting and project demo notes |
-| [docs/06-project-readme-template.md](docs/06-project-readme-template.md) | Project README template |
-
-The site implements the portfolio portion of this workspace. The separate `repo-fixes/` scripts and future-project plans are not part of the website build.
+The About page uses details from the public LinkedIn profile. Project results that have not been measured are marked TODO rather than guessed, and TODO values are hidden on the site. Add the portrait and CV path when available.

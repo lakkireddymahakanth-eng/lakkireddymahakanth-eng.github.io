@@ -8,3 +8,10 @@ src/data/github.json
 !.env.example
 __pycache__/
 *.py[cod]
+
+# Internal planning files (kept locally, never published)
+docs/
+agent-kit/
+repo-fixes/
+NEXT_UPDATES.md
+CODEX_TASKS.md
