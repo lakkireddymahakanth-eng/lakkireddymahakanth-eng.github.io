@@ -6,14 +6,13 @@ stack: ["Python", "Dagster", "dbt", "DuckDB", "Parquet", "Evidence", "Terraform"
 repo: "https://github.com/lakkireddymahakanth-eng/dsa-lakehouse-pipeline"
 cover: "/images/projects/dsa-lakehouse-pipeline.svg"
 metrics:
-  - { label: "Gold star-schema models", value: "6" }
-  - { label: "Layers", value: "Bronze → Silver → Gold" }
-  - { label: "Monthly cost", value: "€0" }
-  - { label: "Pipeline runtime", value: "TODO: measure on a live run" }
+  - { label: "Bronze rows processed", value: "Not measured" }
+  - { label: "7-day backfill runtime", value: "Not measured (real backfill pending)" }
+  - { label: "dbt tests passing", value: "Not measured" }
 role: "Solo project: source discovery, ingestion, storage, dbt modelling, orchestration, dashboard, IaC and CI."
 featured: true
 order: 2
-date: 2026-12-13
+date: 2026-12-20
 status: "active"
 ---
 
@@ -35,6 +34,10 @@ A production-style medallion lakehouse:
 
 DuckDB over a distributed engine, because the data fits a single node and costs €0. Partition-level replacement gives idempotent backfills. The gold schema also powers my [Ask the Data agent](/projects/ask-the-data-agent/) and the [text-to-SQL fine-tune](/projects/text2sql-qlora/).
 
+## What the data shows
+
+No findings are available yet because the real DSA backfill and dbt build have not run. The official 2026-12-19 dump advertises 2,691,692,130 bytes; the current CLI downloads the full archive before applying row or platform sampling.
+
 ## Limitations
 
-Live daily volumes and runtime will be published after a documented live run. A PySpark benchmark is a planned extension.
+This is currently an unmeasured real-data pipeline. A 7-day backfill, dbt quality results, idempotency counts, dashboard build and runtime remain pending. The local ingestion path is single-node and buffers each complete archive before sampling.
