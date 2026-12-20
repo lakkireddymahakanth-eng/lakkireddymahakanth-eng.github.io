@@ -25,7 +25,9 @@ const featured = projects.filter((project) => project.data.featured).slice(0, 3)
         </div>
         <aside class="hero-meta" aria-label="Focus areas">
           <div class="meta-title"><span>{site.hero.focusLabel}</span><span><i class="status-dot"></i>{site.hero.statusLabel}</span></div>
-          {site.focusAreas.map((area) => <div class="signal"><strong>{area.title}</strong><span>{area.description}</span></div>)}
+          {site.focusAreas.map((area) => area.href
+            ? <a class="signal signal-link" href={area.href}><strong>{area.title} <span aria-hidden="true">↗</span></strong><span>{area.description}</span></a>
+            : <div class="signal"><strong>{area.title}</strong><span>{area.description}</span></div>)}
         </aside>
       </div>
       <div class="proof-row" aria-label="Selected work">

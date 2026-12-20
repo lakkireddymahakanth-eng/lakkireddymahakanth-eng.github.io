@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactPanel from "../components/ContactPanel.astro";
+import { site } from "../config/site";
+
+const academy = site.anthropicAcademy;
+const courseCount = academy.groups.reduce((total, group) => total + group.courses.length, 0);
+---
+
+<Base title="Certifications" description="All of the courses in Anthropic's Claude Forward Deployed Engineer learning path, plus Oracle and industry job-simulation certifications.">
+  <section class="shell page-intro">
+    <div class="eyebrow">CERTIFICATIONS</div>
+    <h1>Structured learning, applied.</h1>
+    <p>All of the courses in Anthropic's Claude Forward Deployed Engineer learning path, followed by other certifications and job simulations. Every entry can be verified on LinkedIn.</p>
+    <div class="hero-actions">
+      <a class="button secondary" href={academy.verifyUrl} target="_blank" rel="noreferrer">Verify on LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <section class="section shell" id="anthropic-academy" aria-labelledby="academy-title">
+    <div class="section-heading">
+      <div><div class="eyebrow">{academy.eyebrow}</div><h2 id="academy-title">{academy.headline}</h2></div>
+      <a class="button secondary" href={academy.verifyUrl} target="_blank" rel="noreferrer">Verify on LinkedIn ↗</a>
+    </div>
+    <div class="academy-intro">
+      <div>
+        <p>{academy.description}</p>
+        <p class="academy-note">{academy.note} <a href={academy.pathUrl} target="_blank" rel="noreferrer">View the FDE path ↗</a></p>
+      </div>
+      <div class="academy-stats" aria-label="Summary">
+        <div><strong>{courseCount}</strong><span>courses completed</span></div>
+        <div><strong>{academy.groups.length}</strong><span>skill areas</span></div>
+        <div><strong>2026</strong><span>completed</span></div>
+      </div>
+    </div>
+    <div class="academy-grid">
+      {academy.groups.map((group) => (
+        <article class="academy-group">
+          <header><span class="academy-area">{group.area}</span><h3>{group.role}</h3></header>
+          <ul>
+            {group.courses.map((course) => (
+              <li>
+                <strong>{course.name}</strong>
+                <p>{course.covers}</p>
+                <span class="academy-meta">
+                  {course.issuer}{course.issued && <> · {course.issued}</>}
+                  {course.credentialId && <><br />Credential ID <code>{course.credentialId}</code></>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section shell certifications-section">
+    <div class="section-heading">
+      <div><div class="eyebrow">OTHER CERTIFICATIONS & JOB SIMULATIONS</div><h2>Beyond the Claude stack.</h2></div>
+    </div>
+    <div class="certification-list">
+      {site.about.certifications.map((certificate) => (
+        <article class="certification-item">
+          <span class="certification-icon" aria-hidden="true">✳</span>
+          <div><h3>{certificate.name}</h3><p>{certificate.issuer}{certificate.date && <> <span>·</span> {certificate.date}</>}</p></div>
+          <span class="certification-arrow" aria-hidden="true">↗</span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section shell">
+    <ContactPanel />
+  </section>
+</Base>

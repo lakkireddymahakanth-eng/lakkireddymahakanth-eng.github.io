@@ -50,19 +50,8 @@ const hasCv = isConfigured(site.cv);
 
   <Resume />
 
-  <section class="section shell certifications-section">
-    <div class="section-heading">
-      <div><div class="eyebrow">CERTIFICATIONS & JOB SIMULATIONS</div><h2>Structured learning, applied.</h2></div>
-    </div>
-    <div class="certification-list">
-      {site.about.certifications.map((certificate) => (
-        <article class="certification-item">
-          <span class="certification-icon" aria-hidden="true">✳</span>
-          <div><h3>{certificate.name}</h3><p>{certificate.issuer} <span>·</span> {certificate.date}</p></div>
-          <span class="certification-arrow" aria-hidden="true">↗</span>
-        </article>
-      ))}
-    </div>
+  <section class="section shell">
+    <a class="proof cert-pointer" href="/certifications/"><strong>Certifications ↗</strong><span>All of Anthropic's Claude FDE path courses, plus Oracle and job simulations.</span></a>
   </section>
 
   <section class="section shell about-principles">

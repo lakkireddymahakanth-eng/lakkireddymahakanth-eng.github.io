@@ -24,13 +24,91 @@ export const site = {
   focusAreas: [
     {
       title: "AI Intern · Trench Group",
-      description: "Applied AI in an industrial engineering company, Berlin.",
+      description: "Multi-agent system automating RFQ to quotation across Salesforce, SAP ERP and Databricks.",
     },
     {
       title: "MSc Data Science · IU Berlin",
       description: "Machine learning, deep learning, NLP, data engineering, cloud.",
     },
+    {
+      title: "Claude FDE learning path · Anthropic",
+      href: "/certifications/",
+      description: "Completed all of the courses in Anthropic's Claude Forward Deployed Engineer path.",
+    },
   ],
+  // /certifications page. Source: LinkedIn "Licenses & certifications" (Dec 2026).
+  // Leave issued/credentialId as "" when unknown; empty values are not rendered.
+  anthropicAcademy: {
+    eyebrow: "ANTHROPIC · CLAUDE FDE LEARNING PATH",
+    headline: "Completed all of Anthropic's Claude FDE courses.",
+    description:
+      "A Forward Deployed Engineer sits with a customer and turns Claude into a working system on their data and tools. I completed all of the courses in Anthropic's Claude FDE learning path: agentic coding with Claude Code, connecting Claude to real systems with the Model Context Protocol, and the AI Fluency foundations for deploying it responsibly.",
+    note: "Anthropic issues the FDE certification itself only to employees of its partner companies. I took the full course path independently, and each course completion can be verified on LinkedIn.",
+    pathUrl: "https://anthropic-partners.skilljar.com/path/claude-fde",
+    verifyUrl: "https://www.linkedin.com/in/mahakanth-sai-reddy-lakkireddy-90875b227/details/certifications/",
+    groups: [
+      {
+        area: "Build",
+        role: "Ship agentic workflows",
+        courses: [
+          {
+            name: "Claude Code in action",
+            issuer: "Anthropic",
+            issued: "",
+            credentialId: "7e19a401b628c5059812586f7e241532",
+            covers: "Using Claude Code as an agentic coding tool inside a real development workflow: context, tools, and reviewing what the agent changes.",
+          },
+        ],
+      },
+      {
+        area: "Integrate",
+        role: "Connect Claude to customer systems",
+        courses: [
+          {
+            name: "Introduction to Model Context Protocol",
+            issuer: "Anthropic",
+            issued: "Dec 2026",
+            credentialId: "7c1d2d6ac325db618a3dc0bf31c0858b",
+            covers: "Building MCP servers and clients that expose tools, resources and prompts to Claude.",
+          },
+          {
+            name: "Model Context Protocol: Advanced topics",
+            issuer: "Anthropic",
+            issued: "Dec 2026",
+            credentialId: "7609f5033dc3547ae0b581149d264a28",
+            covers: "Production MCP patterns beyond the basics, for integrations that hold up outside a demo.",
+          },
+        ],
+      },
+      {
+        area: "Advise",
+        role: "Deploy AI responsibly",
+        courses: [
+          {
+            name: "AI Fluency: Framework and foundations",
+            issuer: "Anthropic",
+            issued: "Dec 2026",
+            credentialId: "ad3181bded3eded6764810856e82ad28",
+            covers: "A framework for working with AI effectively, efficiently, ethically and safely, and for teaching others to do the same.",
+          },
+          {
+            name: "AI capabilities and limitations",
+            issuer: "Anthropic",
+            issued: "Dec 2026",
+            credentialId: "6bcfe9a6f693aeb53d1c6acf1e6e303f",
+            covers: "What current models do reliably and where they fail, so a deployment is scoped honestly from day one.",
+          },
+          {
+            name: "Claude 101",
+            issuer: "Anthropic via LinkedIn Learning",
+            issued: "Oct 2026",
+            credentialId: "",
+            covers: "Core Claude usage: prompting, projects and everyday workflows.",
+          },
+        ],
+      },
+    ],
+  },
   proofPoints: [
     { title: "~2 yrs data engineering", description: "PySpark, Databricks, Snowflake, dbt, Airflow", href: "/experience/" },
     { title: "Text-to-SQL agent", description: "Guarded, read-only SQL over a star schema", href: "/projects/ask-the-data-agent/" },
@@ -91,12 +169,32 @@ export const site = {
         role: "AI Intern",
         organization: "Trench Group",
         location: "Berlin, Germany",
-        dates: "Current",
+        dates: "May 2026 – present",
         current: true,
-        summary: "Applied AI work in an industrial engineering company.",
-        // Add 2–4 concrete bullets about what you built (only things you can talk about publicly).
-        highlights: [] as string[],
-        stack: [] as string[],
+        summary: "Data engineering on Databricks and an agentic AI system that automates the sales process from RFQ to quotation.",
+        highlights: [
+          "Built a multi-agent system that automates the work from an incoming request for quotation (RFQ) to the quotation being sent, integrated with Salesforce, SAP ERP and Databricks.",
+          "Built the web services that connect SAP to the multi-agent system.",
+          "Built enterprise RAG (retrieval-augmented generation) systems: one for financial use and one for the company's own internal knowledge.",
+          "Built and maintained the ingestion flow from SAP to Databricks through Theobald.",
+          "Restructured the Databricks workspace and updated the product mapping in Databricks.",
+        ],
+        stack: ["Databricks", "SAP ERP", "Theobald", "Salesforce", "Multi-agent systems", "Enterprise RAG", "Web services"],
+      },
+      {
+        role: "Artificial Intelligence Engineer (part-time)",
+        organization: "Impact Circles",
+        location: "Berlin, Germany · Remote",
+        dates: "Mar 2026 – May 2026",
+        current: false,
+        summary: "AI agents, MCP integrations and workflow automation on Azure Databricks.",
+        highlights: [
+          "Built and deployed AI agents for internal team use, enabling automated task handling and improved operational efficiency.",
+          "Designed and implemented end-to-end workflow automation using Azure Databricks and Azure services.",
+          "Developed MCP (Model Context Protocol) integrations to enhance AI agent capabilities and system interoperability.",
+          "Collaborated with the engineering team to optimise data pipelines and AI workflows on Azure infrastructure.",
+        ],
+        stack: ["AI agents", "MCP", "Azure Databricks", "Azure", "RAG", "Multimodal AI"],
       },
       {
         role: "Data Associate",
@@ -121,7 +219,7 @@ export const site = {
         institution: "IU International University of Applied Sciences",
         program: "MSc Data Science",
         location: "Berlin, Germany",
-        dates: "Oct 2024 – present",
+        dates: "Apr 2025 – Mar 2027 (expected)",
         detail: "",
         coursework: ["Machine Learning", "Deep Learning", "Data Engineering", "Cloud Platforms", "Statistical Modeling", "NLP"],
       },

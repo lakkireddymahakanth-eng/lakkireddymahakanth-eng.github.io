@@ -106,3 +106,15 @@ test("résumé shows professional experience before education, and About uses it
   assert.match(config, /role: "AI Intern"/);
   assert.match(config, /role: "Data Associate"/);
 });
+
+test("certifications page shows the Anthropic Academy courses; home page only links to it", () => {
+  const home = readFileSync(join(root, "src", "pages", "index.astro"), "utf8");
+  const page = readFileSync(join(root, "src", "pages", "certifications.astro"), "utf8");
+  const config = readFileSync(join(root, "src", "config", "site.ts"), "utf8");
+  assert.match(page, /id="anthropic-academy"/);
+  assert.doesNotMatch(home, /anthropic-academy/);
+  assert.match(config, /href: "\/certifications\/"/);
+  for (const course of ["Claude Code in action", "Introduction to Model Context Protocol", "Model Context Protocol: Advanced topics", "AI Fluency: Framework and foundations", "AI capabilities and limitations", "Claude 101"]) {
+    assert.match(config, new RegExp(`name: "${course}"`), `${course} must be listed`);
+  }
+});
