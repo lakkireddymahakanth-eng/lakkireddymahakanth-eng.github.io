@@ -1,36 +1,49 @@
 ---
 title: "MediRAG — AI Patient Assistant"
-summary: "Built a local medical-document assistant with voice, retrieval, appointment scheduling, and emergency workflows."
+summary: "Experimental local medical-document RAG with a Streamlit interface and keyword-based emergency checks."
 track: ["ai", "ml", "fullstack", "responsible-ai"]
-stack: ["Python", "Streamlit", "Ollama", "Llama 3", "FAISS / ChromaDB", "Docker"]
+stack: ["Python", "Streamlit", "Ollama", "ChromaDB", "Docker"]
 repo: "https://github.com/lakkireddymahakanth-eng/PATIENT_ASSISTANT_RAG"
 cover: "/images/projects/patient-rag.svg"
 metrics:
-  - { label: "Answer relevance (self-reported)", value: "~82%" }
-  - { label: "OCR extraction (self-reported)", value: "~93%" }
-  - { label: "Container setup (self-reported)", value: "< 5 min" }
+  - { label: "Recall@5", value: "Not scored (0 verified questions)" }
+  - { label: "MRR", value: "Not scored (0 verified questions)" }
+  - { label: "Emergency recall (30 cases)", value: "100%" }
+  - { label: "Verified evaluation questions", value: "0 / 50" }
 role: "Solo personal project."
-featured: true
+featured: false
 order: 4
-date: 2026-12-13
+date: 2026-12-20
 status: "evaluation"
 ---
 
 ## The project
 
-MediRAG is a local-first patient assistance project for understanding personal medical documents. Its published project description covers PDF, image, and text ingestion; OCR for scanned documents; retrieval grounded in patient context; and responses generated with a locally hosted language model.
+MediRAG is an experimental local assistant that retrieves chunks from medical PDFs and passes
+context to an Ollama model. Its Streamlit interface includes document ingestion, patient
+context, voice services, appointment booking, and keyword-based emergency detection.
 
 ## Capabilities
 
-- **Document understanding:** Tesseract OCR extracts text from scanned prescriptions and documents before chunking with overlap.
-- **Retrieval augmented generation:** the project uses local semantic retrieval and sends relevant context to a local Llama model through Ollama. An earlier version used ChromaDB; a later iteration moved to FAISS.
-- **Voice interaction:** Faster-Whisper handles speech input, with Edge TTS and Pygame for spoken responses.
-- **Appointments:** a voice or chat flow gathers the visit reason, preferred date and time, and location. The project description says it checks doctor schedules and sends 24-hour and 2-hour reminders.
-- **Emergency flow:** a post describes keyword-based detection and a location-aware emergency workflow. This is a project description, not a claim of a live or independently validated emergency dispatch service.
+- **Document retrieval:** PDF text is split into overlapping chunks and stored in ChromaDB
+  with source name, chunk index and one-based source page metadata.
+- **Generation:** retrieved context is sent to a locally hosted Ollama model.
+- **Input and output:** the code includes Whisper voice input, gTTS speech output, image OCR,
+  and PDF report parsing.
+- **Appointments and safety:** appointment booking logic and a keyword emergency detector
+  are implemented. The repository does not implement appointment reminders.
 
-## Reported evaluation
+## Evaluation
 
-Earlier self-measured results: about 82% response relevance, 93% OCR extraction accuracy, and a containerised setup in under five minutes. A reproducible evaluation suite (retrieval recall@k, MRR, emergency-detection precision/recall) is being added to the repository.
+The recorded Recall@5 of 2% and MRR of 0.0067 used 50 guessed golden pages. A rerun before
+fixing the evaluator scored 4% / 0.0267 on the same draft labels. Inspection found reference
+and cover pages among the labels; all rows remain flagged for review. The evaluator also uses SHA-256 vectors instead of the Ollama embeddings used by the
+application. Production indexing now records one-based PDF page metadata for each chunk. It now excludes unreviewed labels, so no retrieval score is available until the
+golden set is checked against the source PDFs. No labels were changed to match retrieval.
+
+The measured safety set contains 30 emergency and 30 non-emergency messages. After adding
+`vision loss` and `cannot breathe` to the emergency patterns, precision is 30/30 (100%) and
+recall is 30/30 (100%). Command: `python -m evals.run`; date: 2026-12-20.
 
 ## Safety and limitations
 
