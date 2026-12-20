@@ -33,4 +33,8 @@ An agent that turns a question into SQL over the gold star schema from my [DSA l
 
 ## Results and limitations
 
-The evaluation harness (`make eval`) measures execution accuracy, refusal precision/recall and latency. Numbers are published here after the run. The bundled data is synthetic, and prompt-injection detection is deliberately conservative pattern matching.
+The real Groq evaluation has not run because no API key is configured; the execution-accuracy metric remains hidden until that run. `results/eval.md` separates the real-model status from the
+fake-provider smoke test (100% SQL-check pass on 50 questions and 30/30 unsafe-prompt refusals).
+Those fake-provider numbers describe pipeline behavior, not SQL-generation quality. Real-model
+failure analysis, refusal recall and latency remain unmeasured. The bundled warehouse is
+synthetic, and prompt-injection detection is conservative pattern matching.
